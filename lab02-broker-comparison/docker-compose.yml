@@ -1,0 +1,104 @@
+services:
+  rabbitmq:
+    image: rabbitmq:3.13-management-alpine
+    environment:
+      RABBITMQ_DEFAULT_USER: guest
+      RABBITMQ_DEFAULT_PASS: guest
+    healthcheck:
+      test: ["CMD", "rabbitmq-diagnostics", "-q", "ping"]
+      interval: 3s
+      timeout: 5s
+      retries: 10
+    deploy:
+      resources:
+        limits:
+          cpus: "1"
+          memory: 512M
+
+  redis:
+    image: redis:7-alpine
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 3s
+      timeout: 5s
+      retries: 10
+    deploy:
+      resources:
+        limits:
+          cpus: "1"
+          memory: 512M
+
+  benchmark:
+    build:
+      context: ..
+      dockerfile: lab02-broker-comparison/Dockerfile
+    depends_on:
+      rabbitmq:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    environment:
+      MODE: benchmark
+      TEST_DURATION_SEC: 10
+      RABBITMQ_HOST: rabbitmq
+      RABBITMQ_PORT: 5672
+      RABBITMQ_USER: guest
+      RABBITMQ_PASSWORD: guest
+      REDIS_HOST: redis
+      REDIS_PORT: 6379
+    deploy:
+      resources:
+        limits:
+          cpus: "1"
+          memory: 512M
+
+  consumer:
+    profiles: ["manual"]
+    build:
+      context: ..
+      dockerfile: lab02-broker-comparison/Dockerfile
+    depends_on:
+      rabbitmq:
+        condition: service_healthy
+    environment:
+      MODE: consumer
+      BROKER_TYPE: RABBITMQ
+      TEST_DURATION_SEC: 10
+      TARGET_RATE_PER_SEC: 5000
+      RABBITMQ_HOST: rabbitmq
+      RABBITMQ_PORT: 5672
+      RABBITMQ_USER: guest
+      RABBITMQ_PASSWORD: guest
+      REDIS_HOST: redis
+      REDIS_PORT: 6379
+    deploy:
+      resources:
+        limits:
+          cpus: "1"
+          memory: 512M
+
+  producer:
+    profiles: ["manual"]
+    build:
+      context: ..
+      dockerfile: lab02-broker-comparison/Dockerfile
+    depends_on:
+      consumer:
+        condition: service_started
+    environment:
+      MODE: producer
+      BROKER_TYPE: RABBITMQ
+      TEST_DURATION_SEC: 10
+      MESSAGE_SIZE_BYTES: 1024
+      TARGET_RATE_PER_SEC: 5000
+      RABBITMQ_HOST: rabbitmq
+      RABBITMQ_PORT: 5672
+      RABBITMQ_USER: guest
+      RABBITMQ_PASSWORD: guest
+      REDIS_HOST: redis
+      REDIS_PORT: 6379
+    deploy:
+      resources:
+        limits:
+          cpus: "1"
+          memory: 512M

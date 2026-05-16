@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="Encoding">
+    <file url="file://$PROJECT_DIR$/lab01-transactions/src/main/java" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/lab01-transactions/src/main/resources" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/lab02-broker-comparison/java" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/lab02-broker-comparison/src/main/resources" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/lab03-cache-comparison/java" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/lab03-cache-comparison/src/main/resources" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/lab04-sql-isolation/java" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/lab04-sql-isolation/src/main/resources" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/src/main/java" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/src/main/resources" charset="UTF-8" />
+  </component>
+</project>
